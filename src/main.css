@@ -1,0 +1,14 @@
+/* 全局轻量样式：背景、卡片、工具栏 */
+html, body, #app { height: 100%; margin: 0; }
+body {
+  background: #f5f7fa;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.page-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.06);
+}
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.mt16 { margin-top: 16px; }
