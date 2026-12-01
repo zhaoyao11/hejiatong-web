@@ -24,7 +24,7 @@ pipeline {
             steps {
                 echo "开始安装依赖并构建..."
                 // 引用Jenkins全局配置的Node.js，名字要和配置里一致
-                nodejs(nodeJSInstallationName: 'node18') {
+                nodejs(nodeJSInstallationName: 'node22') {
                     sh 'npm install'
                     sh 'npm run build'
                 }
