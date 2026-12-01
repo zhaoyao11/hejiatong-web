@@ -13,12 +13,12 @@ pipeline {
     }
 
     stages {
-        stage('1. 拉取最新代码') {
-            steps {
-                echo "开始拉取代码..."
-                git branch: 'main', url: 'https://github.com/zhaoyao11/hejiatong-web.git'
-            }
-        }
+        // stage('1. 拉取最新代码') {
+        //     steps {
+        //         echo "开始拉取代码..."
+        //         git branch: 'main', url: 'https://github.com/zhaoyao11/hejiatong-web.git'
+        //     }
+        // }
 
         stage('2. 前端构建打包') {
             steps {
