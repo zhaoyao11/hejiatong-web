@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         // ====== 改成你自己的信息 ======
-        ACR_REGISTRY = "crpi-qscklujro9n4nsns.cn-chengdu.personal.cr.aliyuncs.com/dev-code/hejiatong-web"  // 你的ACR登录地址
+        ACR_REGISTRY = "crpi-qscklujro9n4nsns.cn-chengdu.personal.cr.aliyuncs.com"  // 你的ACR登录地址
         ACR_NAMESPACE = "dev-code"                       // 你创建的命名空间
         ACR_REPO = "hejiatong-web"                             // 你创建的镜像仓库名
         // ================================
