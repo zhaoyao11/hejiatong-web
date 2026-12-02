@@ -1,14 +1,137 @@
-/* 全局轻量样式：背景、卡片、工具栏 */
-html, body, #app { height: 100%; margin: 0; }
+/* ── 全局样式：现代化管理后台基调 ──────────────────────────────────────────── */
+:root {
+  /* 主色调：沉静蓝（专业、可信赖） */
+  --primary: #2b6cff;
+  --primary-light: #6b9bff;
+  --primary-dark: #1a4fd4;
+
+  /* 中性色 */
+  --sidebar-bg: #1e1f29;
+  --sidebar-active: #2b2c3a;
+  --sidebar-text: #9ca3b4;
+  --sidebar-active-text: #ffffff;
+  --sidebar-width: 220px;
+  --header-height: 56px;
+
+  /* 卡片 / 背景 */
+  --page-bg: #f0f2f5;
+  --card-bg: #ffffff;
+  --card-radius: 12px;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* 文字 */
+  --text-primary: #1a1a2e;
+  --text-secondary: #6b7280;
+  --text-placeholder: #9ca3af;
+  --border-color: #e5e7eb;
+}
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+}
+
 body {
-  background: #f5f7fa;
-  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--page-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* ── 页面卡片容器 ───────────────────────────────────────────────────────────── */
 .page-card {
-  background: #fff;
-  border-radius: 8px;
-  padding: 20px;
-  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.06);
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  padding: 24px;
+  box-shadow: var(--card-shadow);
 }
-.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+/* ── 工具栏：标题 + 操作区 ───────────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.toolbar-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toolbar-title::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+/* ── 表格全局基调 ───────────────────────────────────────────────────────────── */
+.el-table {
+  font-size: 13px;
+  --el-table-border-color: var(--border-color);
+  --el-table-header-bg-color: #fafbfc;
+  --el-table-row-hover-bg-color: #f8f9fb;
+}
+.el-table th.el-table__cell {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.el-table .cell {
+  padding: 0 12px;
+}
+
+/* 表格横向滚动：触控板手势 + 拖动滚动条均可，只在内容溢出时出现 */
+.el-table .el-scrollbar__wrap {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  /* 隐藏原生横向滚动条但保留滚动能力（触控板手势不受影响） */
+  scrollbar-width: thin;
+}
+
+/* ── 表格 tooltip 过长省略：最大宽度 500px + 自动换行 ─────────────────────────── */
+.el-popper.is-dark {
+  max-width: 500px !important;
+  word-break: break-all;
+  white-space: normal;
+  line-height: 1.5;
+}
+
+/* ── 工具类 ─────────────────────────────────────────────────────────────────── */
 .mt16 { margin-top: 16px; }
+.mt24 { margin-top: 24px; }
+
+/* ── Element Plus 组件微调 ───────────────────────────────────────────────────── */
+.el-button--primary {
+  --el-button-bg-color: var(--primary);
+  --el-button-border-color: var(--primary);
+  --el-button-hover-bg-color: var(--primary-light);
+  --el-button-hover-border-color: var(--primary-light);
+  --el-button-active-bg-color: var(--primary-dark);
+  --el-button-active-border-color: var(--primary-dark);
+}
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px var(--primary) inset !important;
+}
+.el-tag {
+  border-radius: 4px;
+}
+
+/* ── 滚动条美化 ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c5c7cd; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a5a7ad; }

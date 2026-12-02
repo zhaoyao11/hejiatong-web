@@ -1,14 +1,7 @@
 import { createRouter, createWebHistory, type Router } from 'vue-router'
-import axios, { type AxiosInstance } from 'axios'
 import { ElMessage } from 'element-plus'
+import { authApi } from '../api'
 import { store } from '../store'
-
-// axios 实例：cookie 模式（withCredentials），统一 { code, msg, data } 返回体
-export const http: AxiosInstance = axios.create({
-  baseURL: '/api',
-  timeout: 15000,
-  withCredentials: true,
-})
 
 const router: Router = createRouter({
   history: createWebHistory(),
@@ -19,8 +12,23 @@ const router: Router = createRouter({
       component: () => import('../views/MainLayout.vue'),
       children: [
         { path: '', redirect: '/orders' },
+
+        // 核价单列表：待核价 / 已核价 两个入口，复用同一组件
         { path: 'orders', name: 'orders', component: () => import('../views/OrderList.vue') },
+        { path: 'orders/pending', name: 'orders-pending', component: () => import('../views/OrderList.vue'),
+          meta: { status: 'PENDING' } },
+        { path: 'orders/done', name: 'orders-done', component: () => import('../views/OrderList.vue'),
+          meta: { status: 'DONE' } },
+
+        // 核价详情（老板专属）
+        { path: 'orders/:id/review', name: 'order-review', component: () => import('../views/OrderReview.vue'),
+          meta: { role: 'BOSS' } },
+
         { path: 'orders/new', name: 'order-new', component: () => import('../views/OrderNew.vue') },
+        // 驳回后重提编辑（业务员修改被驳回的单据）
+        { path: 'orders/:id/edit', name: 'order-edit', component: () => import('../views/OrderNew.vue') },
+        // 业务员详情页（查看核价反馈/驳回原因/留痕，无成本明细）
+        { path: 'orders/:id/detail', name: 'order-detail', component: () => import('../views/OrderDetail.vue') },
         { path: 'customers', name: 'customers', component: () => import('../views/Customers.vue') },
         {
           path: 'admin/users',
@@ -36,19 +44,20 @@ const router: Router = createRouter({
 // 全局守卫：未登录跳登录页；BOSS 页面角色拦截（前端体验层，后端注解才是真防线）
 router.beforeEach(async (to) => {
   if (to.path === '/login') return true
+
   if (!store.user) {
     try {
-      const { data } = await http.get('/auth/me')
-      if (data.code !== 0) throw new Error(data.msg)
-      store.user = data.data
+      store.user = await authApi.me()
     } catch {
       return '/login'
     }
   }
+
   if (to.meta.role && store.user?.role !== to.meta.role) {
     ElMessage.warning('该页面仅老板可用')
     return '/orders'
   }
+
   return true
 })
 
